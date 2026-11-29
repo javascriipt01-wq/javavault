@@ -1,7 +1,7 @@
 {
   "id": "/javavault.html",
-  "name": "JobPay",
-  "short_name": "JobPay",
+  "name": "Kazio",
+  "short_name": "Kazio",
   "description": "Estimates, invoices, jobs and receipts for plumbers, electricians and HVAC.",
   "start_url": "/javavault.html",
   "scope": "/",
