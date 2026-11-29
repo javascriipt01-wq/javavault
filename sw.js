@@ -3,7 +3,7 @@
    - Libraries and fonts (Firebase SDK, icons, PDF, fonts): saved after the first load,
      served instantly from the phone afterwards, refreshed quietly in the background.
    - Live data calls (Firestore, login, payments): never touched. */
-const CACHE = 'kazio-v7';
+const CACHE = 'kazio-v8';
 const PRECACHE = ['javavault.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'sounds/coin-win.mp3'];
 const LIBS = [
   'www.gstatic.com/firebasejs/',
