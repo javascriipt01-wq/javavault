@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>User Policy — Kazio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#08090b;--surf:rgba(255,255,255,.065);--bor:rgba(255,255,255,.12);--text:#f4f5f7;--muted:#a0a5ad;--body:#d3d6db;--blob1:#2a2d33;--blob2:#14161a;--shadow:0 10px 30px rgba(0,0,0,.45);--logo:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzAwMCIvPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQwOS45MSAxMDkuODggTDQwOS43NiAxMDkuNTggTDQxMC4zNCAxMDkuNTggTDQwOS45MSAxMDkuODhaIE0xMzEuNDkgMzE1LjgyIEwxMzEuMTUgMzE1LjYwIEwxMzEuMTIgMzEzLjAxIEwxMzAuOTUgMTM3LjE2IEwxMzAuOTcgMTMwLjcwIEwxMzEuMjcgMTMwLjI3IEwyMDguMjAgMTMwLjMyIEwyMDguMzMgMjIwLjc4IEwyMDguMzcgMjI1LjA5IEwyMDguNjMgMjI1Ljc2IEwyOTIuNjggMTU1LjA2IEwyOTguNzIgMTUwLjUyIEwzMDQuNzUgMTQ2LjYyIEwzMDkuOTIgMTQzLjc5IEwzMTYuMzggMTQwLjg3IEwzMjkuMzEgMTM2LjQwIEwzMzUuNzggMTM0LjY2IEwzNTUuNjEgMTMwLjE1IEwzNzYuMjkgMTI0LjA2IEwzOTMuNTMgMTE3LjQ4IEw0MDAuODYgMTE0LjE3IEw0MDkuMDUgMTA5Ljk0IEw0MDkuODIgMTEwLjAxIEwzOTIuODYgMTIyLjk0IEwzNzIuNDIgMTQwLjEwIEwzNTcuMzMgMTUzLjk1IEwzMzQuMDYgMTc2Ljg3IEwzMTguNTQgMTkxLjU4IEwzMDMuODkgMjA0LjUxIEwyOTAuOTYgMjE0Ljc1IEwyNzYuMzAgMjI0LjgyIEwyNjMuODAgMjMyLjA5IEwyNTAuMDEgMjM5LjAyIEwyMzguMzcgMjQ0LjMyIEwyMTkuNDEgMjUzLjg5IEwxOTkuNTggMjY0LjY0IEwxODguMzggMjcxLjQ0IEwxNzIuMDAgMjgyLjM2IEwxNTYuOTEgMjkzLjU2IEwxNDMuMTIgMzA1LjEwIEwxMzEuNDkgMzE1LjgyWiBNODIuMzUgNDAxLjcxIEw4Mi4wMiA0MDEuMzcgTDgyLjExIDQwMC45NCBMODQuODQgMzk0LjA0IEw4Ni45MyAzODkuMzAgTDkyLjY3IDM3OC4wOSBMOTguMzAgMzY4LjYyIEwxMDguMDUgMzU0LjgyIEwxMTcuMjYgMzQzLjg1IEwxMjYuODYgMzMzLjcwIEwxMzkuNjcgMzIxLjU5IEwxNTAuMDIgMzEyLjkzIEwxNjguOTggMjk5LjE4IEwxODQuNTAgMjg5LjYzIEwxOTguMjkgMjgxLjkxIEwyMTIuOTQgMjc0LjQ0IEwyMzEuOTEgMjY1LjUwIEwyODQuNDkgMjQyLjgzIEwzMTEuNjQgMjMwLjMyIEwzMzEuNDcgMjE5Ljk5IEwzNDAuOTUgMjE0LjQyIEwzNTIuMTYgMjA3LjE1IEwzNjIuMDcgMTk5Ljg0IEwzNjkuNjkgMTkzLjYyIEwzODAuMzAgMTgzLjcxIEwzODcuMTMgMTc2LjM4IEwzOTMuOTcgMTY4LjA1IEw0MDAuODggMTU4LjcxIEw0MDcuNDMgMTQ3Ljk0IEw0MTEuNjQgMTM5Ljc1IEw0MTEuNzUgMTQwLjYxIEw0MDguNjIgMTUwLjkxIEw0MDQuMzggMTYyLjU5IEw0MDAuODYgMTcwLjc4IEwzOTcuODkgMTc2LjgxIEwzOTEuNTkgMTg4LjAyIEwzODMuNzUgMTk5LjY2IEwzNzYuODUgMjA4LjI4IEwzNjYuMzggMjE5LjE5IEwzNTYuNDcgMjI3Ljc3IEwzNDYuMTIgMjM1LjQ2IEwzMzQuMDYgMjQzLjI4IEwzMjIuODUgMjQ5LjY5IEwzMTEuMjEgMjU1Ljc1IEwyODYuNjUgMjY2Ljk2IEwyMzguODAgMjg1Ljg0IEwyMDYuMDUgMzAwLjAwIEwxOTIuMjYgMzA2LjczIEwxNzguNDYgMzE0LjE2IEwxNTcuMzUgMzI3LjAyIEwxNDMuMTIgMzM3LjAzIEwxMzMuNjQgMzQ0LjM0IEwxMjIuMDAgMzU0LjIyIEwxMTQuMDAgMzYxLjcxIEwxMDYuNDMgMzY5LjQ3IEw5NS4xMCAzODIuODMgTDg3LjQwIDM5My42MSBMODIuMzUgNDAxLjcxWiBNNDI5Ljc0IDM4MC4xNCBMMzQwLjUyIDM4MC4xOSBMMzM0LjA2IDM3OS41NiBMMzI5Ljc1IDM3OC40MiBMMzI3LjE2IDM3Ny40MCBMMzIwLjY5IDM3My40MCBMMzEzLjkxIDM2Ny4zMiBMMjg5LjIzIDM0MS42NiBMMjQ2LjM2IDI5Ny45MyBMMjQ2LjU2IDI5Ny41NiBMMjgwLjE4IDI4NS4yOSBMMzIxLjU2IDI3MC40NiBMMzIxLjk5IDI3MC41NiBMMzcyLjg1IDMyMS4wNCBMNDE5LjgzIDM2OS4xMSBMNDMwLjA4IDM3OS44MiBMNDI5Ljc0IDM4MC4xNFogTTgxLjkyIDQwMi40MiBMODEuOTIgNDAxLjQ2IEw4Mi4yNyA0MDEuODAgTDgxLjkyIDQwMi40MlogIi8+PC9zdmc+);
+--display:'Sora',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 6%,var(--blob1),transparent 70%),radial-gradient(55% 40% at 0% 60%,var(--blob2),transparent 70%)}
+.header{position:sticky;top:0;z-index:5;background:var(--surf);border-bottom:1px solid var(--bor);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);padding:14px 0}
+.header-inner{max-width:760px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font:700 1.05rem var(--display);letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--logo) center/cover no-repeat}
+.back-btn{color:var(--text);font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--bor);background:var(--surf);padding:8px 14px;border-radius:999px}
+.back-btn:hover{background:var(--bor)}
+.content{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+.doc-title{font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.doc-meta{color:var(--muted);font-size:.85rem;margin-bottom:28px}
+h2{font-family:var(--display);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:var(--text);margin:26px 0 10px}
+p{line-height:1.75;color:var(--body);margin-bottom:12px;font-size:.92rem}
+ul{margin:0 0 12px 20px}
+li{line-height:1.75;color:var(--body);font-size:.92rem;margin-bottom:4px}
+.highlight-box{background:var(--surf);border:1px solid var(--bor);border-radius:20px;padding:18px 20px;margin:16px 0;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.highlight-box p{margin:0}
+a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.footer{border-top:1px solid var(--bor);padding:22px 20px;text-align:center;font-size:.78rem;color:var(--muted)}
+
+/* Kazio purple accent */
+:root{--pu:#8b5cf6;--pu2:#c4b5fd}
+.header{border-bottom:1px solid rgba(139,92,246,.35);box-shadow:0 1px 0 rgba(139,92,246,.12),0 8px 30px -18px rgba(139,92,246,.5)}
+.logo i{box-shadow:0 0 0 2px rgba(139,92,246,.6)}
+.back-btn{background:var(--pu);border-color:var(--pu);color:#fff}
+.back-btn:hover{background:#7c4ae6}
+.doc-title{background:linear-gradient(90deg,#fff 40%,var(--pu2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{padding-left:12px;border-left:3px solid var(--pu)}
+.highlight-box{border-color:rgba(139,92,246,.4);background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(255,255,255,.04))}
+a{color:var(--pu2);text-decoration-color:var(--pu)}
+.back-btn,.back-btn:hover{color:#fff;text-decoration:none}
+li::marker{color:var(--pu)}
+strong{color:#fff}
+.footer{border-top:1px solid rgba(139,92,246,.3)}
+.footer a{color:var(--pu2)}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="logo"><i></i>Kazio</div>
+    <a href="javavault.html" class="back-btn">← Back to App</a>
+  </div>
+</div>
+
+<div class="content">
+  <div class="doc-title">User Policy</div>
+  <div class="doc-meta">Effective Date: November 15, 2026 &nbsp;·&nbsp; Last Updated: November 15, 2026</div>
+
+  <div class="highlight-box">
+    <p><strong>Summary:</strong> Be honest in your quotations and invoices, protect your clients’ data, keep your account safe, and do not misuse the app. Serious or repeated breaches can lead to a suspended account.</p>
+  </div>
+
+  <h2>1. Why This Policy Exists</h2>
+  <p>Kazio helps tradespeople look professional and get paid. This User Policy sets the rules for using it, so the app stays safe and fair for you, your clients and other users. It forms part of our <a href="terms-of-service.html">Terms of Service</a>.</p>
+
+  <h2>2. Be Honest in Your Documents</h2>
+  <ul>
+    <li>Only create quotations, estimates and invoices for real work and real prices.</li>
+    <li>Do not make fake invoices, fake receipts, fake clients or fake records, and do not change figures to mislead a client, a tax authority, a bank or anyone else.</li>
+    <li>Use your own name and business details. Do not pretend to be another person or company, and do not use someone else's logo or licence number.</li>
+    <li>Check every price, quantity, tax and date before you send a document. You are responsible for it.</li>
+  </ul>
+
+  <h2>3. Estimates and Quotations</h2>
+  <ul>
+    <li>An <strong>estimate</strong> is a rough price that may change. A <strong>quotation</strong> is a firm price for described work. Label and use them honestly.</li>
+    <li>If you send a quotation, say how long it is valid and keep to it unless the client changes the job.</li>
+    <li>State clearly what is included and what is not, such as materials, transport and deposits.</li>
+  </ul>
+
+  <h2>4. Respect Your Clients' Data</h2>
+  <ul>
+    <li>Only add client details you have a right to keep, and use them only for your work with that client.</li>
+    <li>Do not sell, share or publish your clients' details, and do not use them for spam.</li>
+    <li>Do not send messages to a client who has asked you to stop.</li>
+    <li>Do not upload photos or recordings of people without their permission, especially inside private homes.</li>
+  </ul>
+
+  <h2>5. Keep Your Account Safe</h2>
+  <ul>
+    <li>Do not share your password or verification codes with anyone, including anyone who says they work for Kazio. We will never ask for your code.</li>
+    <li>Do not share one account between different businesses or people.</li>
+    <li>Tell us straight away if you think someone else has got into your account.</li>
+  </ul>
+
+  <h2>6. What You Must Not Do</h2>
+  <ul>
+    <li>break the law, or use Kazio for fraud, money laundering, or any scam;</li>
+    <li>try to get into other users' accounts or data, or test for weaknesses without our written permission;</li>
+    <li>send spam, threats, harassment, hate or sexual content through the app;</li>
+    <li>upload viruses, harmful files or illegal content;</li>
+    <li>copy, reverse-engineer, resell or attack the app, or use bots or scripts to overload it;</li>
+    <li>misuse the Receipt Scanner or voice tools, for example by uploading very large numbers of images or content you do not own;</li>
+    <li>use the Kazio name, logo or design in a way that suggests you are Kazio.</li>
+  </ul>
+
+  <h2>7. Fair Use of Shared Services</h2>
+  <p>Kazio is free and runs on shared services with limits, such as email codes and receipt scanning. Please use them normally. We may slow down or limit accounts that use far more than a normal business would, or that try to get around limits.</p>
+
+  <h2>8. Reporting a Problem</h2>
+  <p>If you see abuse, a fake document sent in our name, a security problem or a bug that exposes data, email <a href="mailto:kazio.support@gmail.com">kazio.support@gmail.com</a> with as much detail as you can. Please give us reasonable time to fix a security problem before you tell anyone else.</p>
+
+  <h2>9. What Happens If Rules Are Broken</h2>
+  <p>Depending on how serious it is, we may warn you, remove content, limit features, suspend your account or close it. For serious cases, such as fraud or threats, we may close the account without warning and, where the law requires or allows, report it to the authorities. If you think we made a mistake, email us and we will review it.</p>
+
+  <h2>10. Changes</h2>
+  <p>We may update this policy. We will put the new version here with a new date, and tell you in the app if the change is important.</p>
+
+  <h2>Contact</h2>
+  <div class="highlight-box">
+    <p>📧 <a href="mailto:kazio.support@gmail.com">kazio.support@gmail.com</a></p>
+  </div>
+</div>
+
+<div class="footer">
+  © 2026 Kazio · Built for the Trade · <a href="terms-of-service.html">Terms of Service</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="refund-policy.html">Refund Policy</a> · <a href="javavault.html">Back to App</a>
+</div>
+</body>
+</html>
