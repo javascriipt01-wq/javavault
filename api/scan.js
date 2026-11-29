@@ -1,4 +1,4 @@
-// JobPay receipt scanner: Vercel serverless function.
+// Kazio receipt scanner: Vercel serverless function.
 // Needs the environment variable GEMINI_API_KEY (set in Vercel). Never put the key in the app.
 const FIREBASE_API_KEY = 'AIzaSyBewXRyo8wB3sDHGCCLjwO6Qb_SZMWdt9o'; // public web key, used only to check the user's login
 const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
@@ -22,7 +22,7 @@ const clientIp = req => String((req.headers['x-forwarded-for'] || '')).split(','
 
 async function checkLogin(idToken) {
   const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + FIREBASE_API_KEY, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken })
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://javavault.vercel.app/' }, body: JSON.stringify({ idToken })
   });
   if (!r.ok) return null;
   const j = await r.json();
