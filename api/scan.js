@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
   if (!data || typeof data !== 'string' || data.length > 4000000) return res.status(400).json({ error: 'Send a smaller photo' });
   if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(mime)) return res.status(400).json({ error: 'Unsupported image type' });
 
-  let lastErr = 'Scan failed';
+  let lastErr = 'Scan failed', busy = false;
   for (const model of MODELS) {
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
         })
       });
       if (r.status === 404 || r.status === 400) { lastErr = 'Model ' + model + ' not available'; continue; }
-      if (r.status === 429) return res.status(429).json({ error: 'Scanner is busy. Try again in a minute, or enter it by hand.' });
+      if (r.status === 429) { lastErr = 'Scanner is busy. Try again in a minute, or enter it by hand.'; busy = true; continue; }
       if (!r.ok) { lastErr = 'Scanner error ' + r.status; continue; }
       const j = await r.json();
       const text = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts &&
@@ -66,5 +66,5 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, model, data: parsed });
     } catch (e) { lastErr = 'Could not read the receipt'; }
   }
-  return res.status(502).json({ error: lastErr });
+  return res.status(busy ? 429 : 502).json({ error: lastErr });
 };
